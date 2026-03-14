@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+{% block container %}
+
+<div class="max-w-5xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Pedido actual</h1>
+        <a href="/pizzeria/agregar"
+            class="flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 text-sm font-medium">
+            <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5v14"/>
+            </svg>
+            Agregar pizza
+        </a>
+    </div>
+
+    <!-- Datos del cliente -->
+    {% if cliente %}
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 text-sm text-blue-800">
+        <strong>Cliente:</strong> {{ cliente.nombre }} &nbsp;|&nbsp;
+        <strong>Dirección:</strong> {{ cliente.direccion }} &nbsp;|&nbsp;
+        <strong>Teléfono:</strong> {{ cliente.telefono }} &nbsp;|&nbsp;
+        <strong>Fecha:</strong> {{ cliente.fecha }}
+    </div>
+    {% endif %}
+
+    <!-- Tabla de pizzas -->
+    <div class="relative overflow-x-auto rounded-lg border border-gray-200 mb-6">
+        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                    <th class="px-6 py-3">#</th>
+                    <th class="px-6 py-3">Tamaño</th>
+                    <th class="px-6 py-3">Ingredientes</th>
+                    <th class="px-6 py-3">Cantidad</th>
+                    <th class="px-6 py-3">Subtotal</th>
+                    <th class="px-6 py-3">Quitar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pizza in pizzas %}
+                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                    <td class="px-6 py-4">{{ loop.index }}</td>
+                    <td class="px-6 py-4">{{ pizza.tamano }}</td>
+                    <td class="px-6 py-4">{{ pizza.ingredientes }}</td>
+                    <td class="px-6 py-4">{{ pizza.cantidad }}</td>
+                    <td class="px-6 py-4">${{ pizza.subtotal }}</td>
+                    <td class="px-6 py-4">
+                        <a href="/pizzeria/quitar/{{ loop.index0 }}"
+                            class="flex items-center gap-1 bg-red-500 text-white px-3 py-1.5 rounded hover:bg-red-600 text-xs">
+                            <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                            </svg>
+                            Quitar
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr class="bg-white">
+                    <td colspan="6" class="px-6 py-8 text-center text-gray-400">
+                        No hay pizzas en el pedido. Agrega una para comenzar.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Total y botón terminar -->
+    <div class="flex items-center justify-between">
+        <p class="text-lg font-bold text-gray-800 dark:text-white">
+            Total: <span class="text-blue-600">${{ total }}</span>
+        </p>
+        {% if pizzas %}
+        <form method="POST" action="/pizzeria/terminar">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit"
+                class="flex items-center gap-2 bg-blue-600 text-white px-6 py-2.5 rounded-lg hover:bg-blue-700 font-medium text-sm">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11.917 9.724 16.5 19 7.5"/>
+                </svg>
+                Terminar pedido
+            </button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

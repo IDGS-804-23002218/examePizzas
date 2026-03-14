@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pizzería</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='dist/output.css')}}" />
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm pointer-events-none">
+        {% for category, message in messages %}
+        <div class="{% if category == 'error' %}bg-red-100 text-red-700 border border-red-300{% else %}bg-green-100 text-green-700 border border-green-300{% endif %} px-4 py-3 rounded-lg mb-2 text-sm text-center shadow-md pointer-events-auto">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <nav class="bg-white border-b border-gray-200 px-4 py-3 dark:bg-gray-900">
+        <div class="container flex items-center justify-between mx-auto">
+            <span class="text-xl font-semibold text-gray-900 dark:text-white">Pizzería</span>
+            <ul class="flex gap-6 text-sm font-medium">
+                <li>
+                    <a href="/pizzeria"
+                        class="{% if request.path == '/pizzeria' %}text-blue-700{% else %}text-gray-700 hover:text-blue-700{% endif %}">
+                        Pedidos
+                    </a>
+                </li>
+                <li>
+                    <a href="/pizzeria/consultas"
+                        class="{% if request.path == '/pizzeria/consultas' %}text-blue-700{% else %}text-gray-700 hover:text-blue-700{% endif %}">
+                        Consultas
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 px-4">
+        {% block container %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>

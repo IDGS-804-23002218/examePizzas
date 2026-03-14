@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block container %}
+
+<div class="max-w-md mx-auto">
+    <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">Quitar pizza</h1>
+
+    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 mb-6">
+        <div class="mb-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400">Tamaño</p>
+            <p class="text-base font-semibold text-gray-800 dark:text-white">{{ pizza.tamano }}</p>
+        </div>
+        <div class="mb-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400">Ingredientes</p>
+            <p class="text-base font-semibold text-gray-800 dark:text-white">{{ pizza.ingredientes }}</p>
+        </div>
+        <div class="mb-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400">Cantidad</p>
+            <p class="text-base font-semibold text-gray-800 dark:text-white">{{ pizza.cantidad }}</p>
+        </div>
+        <div class="mb-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400">Subtotal</p>
+            <p class="text-base font-semibold text-gray-800 dark:text-white">${{ pizza.subtotal }}</p>
+        </div>
+    </div>
+
+    <div class="flex gap-4">
+        <form method="POST" action="/pizzeria/quitar/{{ index }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit"
+                class="flex items-center gap-2 bg-red-500 text-white px-6 py-2.5 rounded-lg hover:bg-red-600 font-medium text-sm">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                </svg>
+                Confirmar quitar
+            </button>
+        </form>
+        <a href="/pizzeria"
+            class="flex items-center gap-2 bg-gray-500 text-white px-6 py-2.5 rounded-lg hover:bg-gray-600 font-medium text-sm">
+            Volver
+        </a>
+    </div>
+</div>
+
+{% endblock %}

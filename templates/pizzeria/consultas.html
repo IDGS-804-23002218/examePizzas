@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+{% block container %}
+
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">Consultas de ventas</h1>
+
+    <!-- Formulario de consulta -->
+    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 mb-6">
+        <form method="POST" action="/pizzeria/consultas">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="flex items-end gap-4">
+                <div class="w-40">
+                    <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Consultar por</label>
+                    <select name="tipo" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                        <option value="dia" {% if tipo == 'dia' %}selected{% endif %}>Por día</option>
+                        <option value="mes" {% if tipo == 'mes' %}selected{% endif %}>Por mes</option>
+                    </select>
+                </div>
+                <div class="flex-1">
+                    <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Ingresa el día o mes</label>
+                    <input type="text" name="busqueda" value="{{ busqueda or '' }}"
+                        placeholder="Ej: lunes / enero"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                </div>
+                <button type="submit" name="consultar" value="1"
+                    class="bg-blue-600 text-white px-6 py-2.5 rounded-lg hover:bg-blue-700 font-medium text-sm">
+                    Consultar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Resultados -->
+    {% if resultados %}
+    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 mb-6">
+        <h2 class="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">
+            Resultados — {{ resultados|length }} pedido(s) encontrado(s)
+        </h2>
+        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                    <th class="px-4 py-3">Cliente</th>
+                    <th class="px-4 py-3">Fecha</th>
+                    <th class="px-4 py-3">Total</th>
+                    <th class="px-4 py-3">Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pedido in resultados %}
+                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                    <td class="px-4 py-3">{{ pedido.cliente.nombre }}</td>
+                    <td class="px-4 py-3">{{ pedido.fecha }}</td>
+                    <td class="px-4 py-3">${{ pedido.total }}</td>
+                    <td class="px-4 py-3">
+                        <form method="POST" action="/pizzeria/consultas">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="tipo" value="{{ tipo }}">
+                            <input type="hidden" name="busqueda" value="{{ busqueda }}">
+                            <input type="hidden" name="id_pedido" value="{{ pedido.id_pedido }}">
+                            <button type="submit" name="ver_detalle" value="1"
+                                class="bg-purple-500 text-white px-3 py-1.5 rounded hover:bg-purple-600 text-xs">
+                                Ver detalle
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p class="mt-4 font-bold text-gray-800 dark:text-white">Total acumulado: ${{ total_acumulado }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Detalle del pedido -->
+    {% if pedido_detalle %}
+    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 mb-6">
+        <h2 class="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-2">
+            Detalle del pedido — {{ pedido_detalle.cliente.nombre }}
+        </h2>
+        <p class="text-sm text-gray-500 mb-4">Fecha: {{ pedido_detalle.fecha }}</p>
+        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                    <th class="px-4 py-3">Tamaño</th>
+                    <th class="px-4 py-3">Ingredientes</th>
+                    <th class="px-4 py-3">Cantidad</th>
+                    <th class="px-4 py-3">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for det in pedido_detalle.detalles %}
+                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                    <td class="px-4 py-3">{{ det.pizza.tamano }}</td>
+                    <td class="px-4 py-3">{{ det.pizza.ingredientes }}</td>
+                    <td class="px-4 py-3">{{ det.cantidad }}</td>
+                    <td class="px-4 py-3">${{ det.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p class="mt-4 font-bold text-gray-800 dark:text-white">Total: ${{ pedido_detalle.total }}</p>
+    </div>
+    {% endif %}
+
+    <a href="/pizzeria" class="flex items-center gap-2 bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 text-sm font-medium w-fit">
+        Volver a pedidos
+    </a>
+</div>
+
+{% endblock %}

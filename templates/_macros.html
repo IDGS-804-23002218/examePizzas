@@ -1,0 +1,13 @@
+{% macro campo(field) %}
+<div class="mb-4">
+    <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">
+        {{ field.label }}
+    </label>
+    {{ field(class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white") | safe }}
+    {% if field.errors %}
+        {% for error in field.errors %}
+        <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endmacro %}

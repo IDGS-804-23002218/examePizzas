@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+{% block container %}
+{% import "_macros.html" as macros %}
+
+<div class="max-w-2xl mx-auto">
+    <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">Agregar pizza</h1>
+
+    <form method="POST" action="/pizzeria/agregar">
+        {{ cliente_form.csrf_token }}
+
+        <!-- Datos del cliente -->
+        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 mb-6">
+            <h2 class="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Datos del cliente</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {{ macros.campo(cliente_form.nombre) }}
+                {{ macros.campo(cliente_form.direccion) }}
+                {{ macros.campo(cliente_form.telefono) }}
+                {{ macros.campo(cliente_form.fecha) }}
+            </div>
+        </div>
+
+        <!-- Datos de la pizza -->
+        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 mb-6">
+            <h2 class="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Datos de la pizza</h2>
+
+            <!-- Tamaño -->
+            <div class="mb-4">
+                <label class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Tamaño</label>
+                {% for subfield in pizza_form.tamano %}
+                <div class="flex items-center mb-2">
+                    {{ subfield(class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500") }}
+                    <label class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ subfield.label.text }}</label>
+                </div>
+                {% endfor %}
+                {% for error in pizza_form.tamano.errors %}
+                <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <!-- Ingredientes -->
+            <div class="mb-4">
+                <label class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Ingredientes</label>
+                <div class="flex items-center mb-2">
+                    {{ pizza_form.jamon(class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500") }}
+                    <label class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ pizza_form.jamon.label.text }}</label>
+                </div>
+                <div class="flex items-center mb-2">
+                    {{ pizza_form.pina(class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500") }}
+                    <label class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ pizza_form.pina.label.text }}</label>
+                </div>
+                <div class="flex items-center mb-2">
+                    {{ pizza_form.champinones(class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500") }}
+                    <label class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ pizza_form.champinones.label.text }}</label>
+                </div>
+            </div>
+
+            <!-- Cantidad -->
+            {{ macros.campo(pizza_form.num_pizzas) }}
+        </div>
+
+        <!-- Botones -->
+        <div class="flex gap-4">
+            <button type="submit"
+                class="flex items-center gap-2 bg-green-500 text-white px-6 py-2.5 rounded-lg hover:bg-green-600 font-medium text-sm">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5v14"/>
+                </svg>
+                Agregar
+            </button>
+            <a href="/pizzeria"
+                class="flex items-center gap-2 bg-gray-500 text-white px-6 py-2.5 rounded-lg hover:bg-gray-600 font-medium text-sm">
+                Volver
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
